@@ -548,6 +548,29 @@ wrap("stEdit",function(o,a){build();window.stTab&&stTab("full");return o.apply(t
 wrap("renderStock",function(o,a){var r=o.apply(this,a);try{var b=document.querySelector('#stTabs [data-t="list"]');if(b)b.textContent="📦 المنتجات ("+state.products.filter(function(p){return p[CH[_stCh].on]}).length+")"}catch(e){}return r})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
 <_zs_/script>
+<style>.cat-bar{display:flex;gap:8px;padding:12px 16px 4px;overflow-x:auto;background:var(--surface)}.cat-bar button{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}.cat-bar button.on{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}.tab.cat-off{display:none!important}.tabs.cat-flex{display:flex!important}</style>
+<script>
+(function(){
+var G={system:[["home","🏠 الرئيسية",["home","clients","posts","tawfiq"]],["shop","🏪 المحل والمظهر",["brand","colors","layout","control"]],["ntf","🔔 التنبيهات والإذاعة",["notifcfg","tools","autosend","memo"]],["sec","🔐 الأمان",["passwords","license"]],["sys","💾 النظام",["backup","danger"]]],
+admin:[["home","🏠 الرئيسية",["home","notif"]],["biz","💼 المبيعات والمخزن",["sell","stock","short","additions","sellers","tawfiq"]],["ops","🔧 الصيانة والموظفين",["repair","employees","attendance"]],["fin","💰 الحسابات والتقارير",["reports","accounts","notes"]],["set","⚙ الإعدادات",["notifcfg","pwctl","memo"]]]};
+var S={};
+function grpOf(p,t){return G[p].find(function(x){return x[2].indexOf(t)>-1})}
+function apply(p){var st=S[p];if(!st)return;var gid=st.cur,first=G[p][0][0],bar=st.bar;
+bar.querySelectorAll('.tab[data-portal="'+p+'"]').forEach(function(b){var t=b.dataset.tab,g=grpOf(p,t),idx=g?g[2].indexOf(t)+G[p].indexOf(g)*100:9999;b.style.order=idx;b.classList.toggle("cat-off",!(g?g[0]===gid:gid===first))});
+st.cb.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.g===gid)})}
+function build(p){if(S[p])return;var t0=document.querySelector('.tab[data-portal="'+p+'"]');if(!t0)return;var bar=t0.parentNode;
+var cb=document.createElement("div");cb.className="cat-bar";cb.innerHTML=G[p].map(function(g){return '<button type="button" data-g="'+g[0]+'">'+g[1]+'</button>'}).join("");
+bar.classList.add("cat-flex");bar.parentNode.insertBefore(cb,bar);S[p]={bar:bar,cb:cb,cur:G[p][0][0]};
+cb.onclick=function(e){var x=e.target.closest("button");if(!x)return;S[p].cur=x.dataset.g;apply(p);var a=bar.querySelector('.tab.active:not(.cat-off)')||bar.querySelector('.tab:not(.cat-off)');a&&a.click()};
+bar.addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;var g=grpOf(p,b.dataset.tab);if(g&&g[0]!==S[p].cur){S[p].cur=g[0];apply(p)}},true);apply(p)}
+function run(){Object.keys(G).forEach(function(p){build(p);apply(p)})}
+function init(){run();setInterval(run,1200)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+<_zs_/script>
+<script>
+window.occRamadanNow=function(){try{state.occ=state.occ||{on:!0,items:[]};state.occ.on=!0;var f=function(){return state.occ.items.find(function(x){return occKind(x)==="ramadan"})},it=f();if(!it){occAdd("ramadan");it=f()}if(!it)return;it.on=!0;var t=todayStr();if(!it.from||it.from>t)it.from=t;if(!it.to||it.to<t){var d=new Date();d.setDate(d.getDate()+45);it.to=d.toISOString().slice(0,10)}if(!(it.decor||[]).length)it.decor=["lanterns","crescent","garland"];occSave();toast("🌙 أجواء رمضان شغالة")}catch(e){}};
+(function(){function go(){setTimeout(function(){try{if(!load("migRamN1")){occRamadanNow();save("migRamN1",1)}}catch(e){}},2500)}if(document.readyState==="complete")go();else addEventListener("load",go)})();
+<_zs_/script>
 <script>
 (function(){var c="https://cdnjs.cloudflare.com/ajax/libs/",r={qrcode:[c+"qrcodejs/1.0.0/qrcode.min.js","QRCode"],jsbarcode:[c+"JsBarcode/3.11.5/JsBarcode.all.min.js","JsBarcode"],jspdf:[c+"jspdf/2.5.1/jspdf.umd.min.js","jspdf"],html2canvas:[c+"html2canvas/1.4.1/html2canvas.min.js","html2canvas"],xlsx:[c+"xlsx/0.18.5/xlsx.full.min.js","XLSX"]},t={};function a(n){var e=r[n];return window[e[1]]?Promise.resolve():t[n]||(t[n]=new Promise(function(i,s){var o=document.createElement("script");o.src=e[0],o.async=!0,o.onload=i,o.onerror=function(){delete t[n],o.remove(),s(new Error("تعذر تحميل المكتبة: "+n))},document.head.appendChild(o)}))}window.zainLib={need:function(n){return Promise.all(n.map(a))},has:function(n){return n.every(function(e){return!!window[r[e][1]]})}},addEventListener("load",function(){var n=window.requestIdleCallback||function(e){setTimeout(e,1500)};n(function(){a("qrcode").catch(function(){}),a("jsbarcode").catch(function(){})}),navigator.connection&&navigator.connection.saveData||setTimeout(function(){["jspdf","html2canvas","xlsx"].forEach(function(e){a(e).catch(function(){})})},8e3)})})();
 <_zs_/script>
@@ -1510,7 +1533,7 @@ html[data-theme=light] #portal-sale[data-ch=in]{--pc-on:#fff;--pc-hi:color-mix(i
     </div></details>
       <details class="grp"><summary>🌙 المناسبات والزينة</summary><div class="grp-b">
       <h2>🌙 المناسبات والزينة</h2><p class="desc">اختار أكثر من شكل لكل مناسبة، وحدد فترة تشغيله. مشهد عيد الأضحى احتفالي ومرح بدون مشاهد أذى.</p>
-      <div id="occBody"></div>
+      <div class="row" style="margin:6px 0"><button type="button" class="mini-btn primary" onclick="occRamadanNow()">🌙 شغّل أجواء رمضان دلوقتي</button></div><div id="occBody"></div>
     </div></details>
       <details class="grp" open=""><summary>🔔 نغمة المنبه</summary><div class="grp-b">
       <h2>نغمة المنبه</h2><p class="desc">ارفع ملف صوت (mp3 / wav / ogg) وهيتشغل مع تنبيهات طلبات الصيانة بدل النغمة الافتراضية.</p>
